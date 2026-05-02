@@ -1,8 +1,3 @@
-
-// Composant Footer : affiche les liens sociaux et le copyright
-import React from "react";
-
-// Définition du composant Footer
 const Footer = () => (
   // Footer principal, section en bas de page
   <footer className="py-6 px-4 bg-gradient-to-r from-blue-700 via-purple-700 to-pink-700 dark:bg-gray-900 text-white dark:text-gray-200 text-center mt-12">

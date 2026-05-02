@@ -1,5 +1,3 @@
-// Import principal de React
-import React from 'react';
 // Importation des composants du projet
 import Header from "./components/Header";
 import Hero from './components/Hero';

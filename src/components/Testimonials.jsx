@@ -1,6 +1,3 @@
-// Composant Témoignages
-import React from "react";
-
 const Testimonials = () => (
   <section id="testimonials" className="py-12 px-4 bg-gradient-to-br from-purple-50 to-blue-100 dark:from-gray-800 dark:to-gray-900 transition-colors duration-300">
     {/* Titre */}

@@ -1,23 +1,24 @@
-
-// Composant Contact avec design amélioré, mode sombre et commentaires ligne par ligne
-// Importation de React et du hook useState
-import React, { useState } from "react";
-
-
-
-// Importation d'EmailJS
+import { useState, useEffect } from "react";
 import emailjs from 'emailjs-com';
 
 // Définition du composant Contact
 const Contact = () => {
-  // États pour les champs du formulaire
-  const [nom, setNom] = useState(""); // Champ nom
-  const [email, setEmail] = useState(""); // Champ email
-  const [message, setMessage] = useState(""); // Champ message
-  const [error, setError] = useState(""); // Message d'erreur
-  const [success, setSuccess] = useState(""); // Message de succès
+  const [nom, setNom] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
-  // Fonction de validation de l'email
+  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "YOUR_PUBLIC_KEY";
+  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_xrx4i1i";
+  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_u2yfkmf";
+
+  useEffect(() => {
+    if (PUBLIC_KEY && PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+      emailjs.init(PUBLIC_KEY);
+    }
+  }, [PUBLIC_KEY]);
+
   const validateEmail = (email) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   };
@@ -38,10 +39,6 @@ const Contact = () => {
       return;
     }
 
-    // Initialiser EmailJS (remplacer YOUR_PUBLIC_KEY par votre clé publique EmailJS)
-    emailjs.init("YOUR_PUBLIC_KEY");
-
-    // Paramètres de l'email
     const templateParams = {
       to_email: "phileonskiyana1@gmail.com",
       from_name: nom,
@@ -49,10 +46,8 @@ const Contact = () => {
       message: message,
     };
 
-    // Envoyer l'email via EmailJS
-    // Remplacer YOUR_SERVICE_ID et YOUR_TEMPLATE_ID par vos identifiants EmailJS
     emailjs
-      .send("service_xrx4i1i", "template_u2yfkmf", templateParams)
+      .send(SERVICE_ID, TEMPLATE_ID, templateParams)
       .then(
         () => {
           setSuccess("Message envoyé avec succès!");

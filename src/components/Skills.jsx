@@ -1,7 +1,3 @@
-
-// Composant Skills : affiche les compétences avec icônes et niveaux
-import React from "react";
-
 const skills = [
   {
     name: "React",

@@ -1,6 +1,4 @@
-/* eslint-disable no-unused-vars */
-import React from 'react'
-import Etude from './Etude'
+import Etude from './Etude.jsx'
 
 const Portofolio = () => {
   return (
@@ -12,8 +10,8 @@ const Portofolio = () => {
                     <Etude etude={"Ecole Primaire EPAIGO"} formation={"Etude primaire"} annee={"2007-2013"}/>
                     <Etude etude={"INSTITUT: UZIMA/SAINT ANDRE/MAJENGO"} formation={"MATH PHYSIQUE"} annee={"2013-2020"}/>
                     <Etude etude={"Universite Libre des Pays des Grands-Lacs"} formation={"Genie Informatique"} annee={"2021 à nos jours"}/>
-                    <Etude etude={"V-Zone Tech"} formation={"Computer Vision/AI"} annee={2024}/>
-                    <Etude etude={"WebDev Boost"} formation={"React/Next.JS"} annee={2024}/>
+                    <Etude etude={"V-Zone Tech"} formation={"Computer Vision/AI"} annee="2024"/>
+                    <Etude etude={"WebDev Boost"} formation={"React/Next.JS"} annee="2024"/>
                 </div>
             </div>
             <div className="">

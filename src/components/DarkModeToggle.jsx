@@ -1,6 +1,4 @@
-
-// Composant Toggle Mode Sombre
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 
 const DarkModeToggle = () => {

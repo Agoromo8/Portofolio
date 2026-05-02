@@ -1,7 +1,3 @@
-
-// Composant Portfolio : affiche les projets réalisés
-import React from "react";
-
 const projects = [
   {
     title: "Site Vitrine React",
